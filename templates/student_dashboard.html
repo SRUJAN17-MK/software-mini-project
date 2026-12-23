@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>My Dashboard</h1>
+    <p>Track your subject-wise attendance.</p>
+</div>
+
+<div class="attendance-grid">
+    {% for subject in subjects %}
+    <div class="attendance-card">
+        <h3>{{ subject.subject_name }}</h3>
+        <p>{{ subject.subject_code }}</p>
+
+        <h2>{{ subject.percentage }}%</h2>
+
+        <p>Present: {{ subject.present_classes }} / {{ subject.total_classes }}</p>
+
+        {% if subject.shortage %}
+            <div class="status-danger">Below 75% – Attendance Shortage</div>
+        {% else %}
+            <div class="status-success">Attendance Eligible</div>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No attendance records available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

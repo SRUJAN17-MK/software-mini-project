@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Attendance Records</h1>
+    <p>View recorded attendance details.</p>
+</div>
+
+<div class="content-card">
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.student_name }}</td>
+            <td>{{ record.subject_name }}</td>
+            <td>{{ record.date }}</td>
+            <td>
+                {% if record.status == 'Present' %}
+                    <span class="status-success">Present</span>
+                {% else %}
+                    <span class="status-danger">Absent</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No attendance records found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

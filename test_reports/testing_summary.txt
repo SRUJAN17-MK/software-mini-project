@@ -1,0 +1,20 @@
+ATTENDEASE - SOFTWARE TESTING SUMMARY
+
+Project: Student Attendance Management System
+
+Testing Tool: PyTest
+Programming Language: Python
+Framework: Flask
+
+Total Test Cases: 6
+Passed Test Cases: 6
+Failed Test Cases: 0
+
+Test Modules:
+1. Login Testing
+2. Student Dashboard Testing
+3. Student Management Testing
+4. Attendance Testing
+5. Reports Testing
+
+Result: ALL TESTS PASSED

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendEase - Student Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% if session.get('user_id') %}
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <h2 class="logo">AttendEase<span>.</span></h2>
+        <p class="sidebar-subtitle">Attendance made easy</p>
+
+        <div class="profile">
+            <div class="avatar">{{ session.get('name', 'U')[0] }}</div>
+            <div>
+                <strong>{{ session.get('name') }}</strong>
+                <small>{{ session.get('role')|capitalize }}</small>
+            </div>
+        </div>
+
+        <nav>
+            {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('manage_students') }}">Students</a>
+                <a href="{{ url_for('manage_subjects') }}">Subjects</a>
+                <a href="{{ url_for('mark_attendance') }}">Mark Attendance</a>
+                <a href="{{ url_for('attendance_records') }}">Attendance Records</a>
+                <a href="{{ url_for('reports') }}">Reports</a>
+            {% else %}
+                <a href="{{ url_for('student_dashboard') }}">My Dashboard</a>
+                <a href="{{ url_for('attendance_records') }}">My Attendance</a>
+            {% endif %}
+        </nav>
+
+        <a class="logout-link" href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <span>Student Attendance Management System</span>
+            <span>Welcome, {{ session.get('name') }}!</span>
+        </header>
+
+        <section class="page-content">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+</div>
+
+{% else %}
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block guest_content %}{% endblock %}
+
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

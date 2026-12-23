@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Attendance Reports</h1>
+    <p>Monitor student attendance performance.</p>
+</div>
+
+<div class="content-card">
+    <h2>Subject-wise Attendance Report</h2>
+
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Total Classes</th>
+            <th>Present</th>
+            <th>Percentage</th>
+            <th>Status</th>
+        </tr>
+
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.student_name }}</td>
+            <td>{{ report.subject_name }}</td>
+            <td>{{ report.total_classes }}</td>
+            <td>{{ report.present_classes }}</td>
+            <td>{{ report.percentage }}%</td>
+            <td>
+                {% if report.shortage %}
+                    <span class="status-danger">Shortage</span>
+                {% else %}
+                    <span class="status-success">Eligible</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No report data available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Admin Dashboard</h1>
+    <p>Here's an overview of your attendance system.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card pink">
+        <span>Total Students</span>
+        <h2>{{ total_students }}</h2>
+    </div>
+    <div class="stat-card lavender">
+        <span>Total Subjects</span>
+        <h2>{{ total_subjects }}</h2>
+    </div>
+    <div class="stat-card cream">
+        <span>Attendance Records</span>
+        <h2>{{ total_attendance }}</h2>
+    </div>
+</div>
+
+<div class="welcome-card">
+    <h2>Welcome to AttendEase!</h2>
+    <p>Manage students, subjects and attendance records from one place.</p>
+</div>
+{% endblock %}

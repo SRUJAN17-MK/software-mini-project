@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Mark Attendance</h1>
+    <p>Record daily student attendance.</p>
+</div>
+
+<div class="content-card">
+    <h2>Attendance Entry</h2>
+
+    <form method="POST">
+        <label>Select Student</label>
+        <select name="student_id" required>
+            <option value="">Choose Student</option>
+            {% for student in students %}
+            <option value="{{ student.id }}">{{ student.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Select Subject</label>
+        <select name="subject_id" required>
+            <option value="">Choose Subject</option>
+            {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.subject_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Attendance Date</label>
+        <input type="date" name="date" required>
+
+        <label>Attendance Status</label>
+        <select name="status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit" class="primary-btn">Save Attendance</button>
+    </form>
+</div>
+{% endblock %}
